@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Continuous Writing Coach · O-Level English 1184</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border-strong: rgba(0,0,0,0.2);
+    --text-primary: #1a1917;
+    --text-secondary: #6b6a66;
+    --text-tertiary: #9e9d99;
+    --accent: #1a1917;
+    --bubble-ai: #f0efe9;
+    --bubble-user-bg: #1a1917;
+    --bubble-user-text: #f7f6f2;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16150f;
+      --surface: #1e1d17;
+      --border: rgba(255,255,255,0.09);
+      --border-strong: rgba(255,255,255,0.18);
+      --text-primary: #f0efe9;
+      --text-secondary: #9e9d99;
+      --text-tertiary: #6b6a66;
+      --accent: #f0efe9;
+      --bubble-ai: #252419;
+      --bubble-user-bg: #f0efe9;
+      --bubble-user-text: #16150f;
+    }
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0 1rem 3rem;
+  }
+
+  .page-header {
+    width: 100%;
+    max-width: 640px;
+    padding: 2rem 0 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  .page-header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .page-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+  }
+
+  .page-header p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 640px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--bg);
+    border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"] { padding: 10px 13px; margin-bottom: 1.25rem; }
+  input[type="text"]:focus { border-color: var(--text-secondary); }
+  input[type="text"]::placeholder { color: var(--text-tertiary); }
+
+  .textarea-wrap { position: relative; margin-bottom: 0.5rem; }
+
+  textarea {
+    padding: 12px 14px;
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.65;
+  }
+
+  textarea:focus { border-color: var(--text-secondary); }
+  textarea::placeholder { color: var(--text-tertiary); }
+
+  .word-count {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--accent);
+    color: var(--bubble-user-text);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .submit-btn:hover { opacity: 0.82; }
+  .submit-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* Chat */
+  .chat-card {
+    width: 100%;
+    max-width: 640px;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .chat-area {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 1rem;
+  }
+
+  .msg { display: flex; gap: 10px; align-items: flex-start; }
+  .msg.user { flex-direction: row-reverse; }
+
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .avatar.ai {
+    background: var(--bubble-ai);
+    border: 0.5px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .avatar.you {
+    background: var(--bubble-user-bg);
+    color: var(--bubble-user-text);
+  }
+
+  .bubble {
+    max-width: 88%;
+    padding: 12px 16px;
+    border-radius: var(--radius-lg);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .bubble.ai {
+    background: var(--bubble-ai);
+    border: 0.5px solid var(--border);
+    border-top-left-radius: 4px;
+    color: var(--text-primary);
+  }
+
+  .bubble.user {
+    background: var(--bubble-user-bg);
+    color: var(--bubble-user-text);
+    border-top-right-radius: 4px;
+  }
+
+  .bubble p + p { margin-top: 0.6em; }
+  .bubble strong { font-weight: 500; }
+  .bubble em { font-style: italic; }
+
+  .follow-ups {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .fu-btn {
+    font-size: 12.5px;
+    padding: 7px 13px;
+    border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    cursor: pointer;
+    color: var(--text-secondary);
+    text-align: left;
+    transition: all 0.15s;
+    line-height: 1.45;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .fu-btn:hover {
+    background: var(--bg);
+    color: var(--text-primary);
+    border-color: var(--text-tertiary);
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 6px 6px 6px 14px;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .follow-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    padding: 6px 0;
+  }
+
+  .follow-input::placeholder { color: var(--text-tertiary); }
+
+  .send-btn {
+    padding: 8px 16px;
+    background: var(--accent);
+    color: var(--bubble-user-text);
+    border: none;
+    border-radius: var(--radius-lg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+  }
+
+  .send-btn:hover { opacity: 0.8; }
+  .send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .reset-btn {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .reset-btn:hover { color: var(--text-secondary); }
+
+  .powered {
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+
+  .loading-dots span {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+    margin: 0 2px;
+    animation: bounce 1.2s infinite;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%,80%,100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+  }
+
+  @media (max-width: 480px) {
+    .page-header h1 { font-size: 22px; }
+    .card { padding: 1.1rem; border-radius: var(--radius-lg); }
+    .bubble { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <p class="eyebrow">O-Level English · Syllabus 1184 · Paper 1 Section C</p>
+  <h1>Continuous Writing Coach</h1>
+  <p>Paste your essay and get guided feedback. The coach will ask questions to help you think — not write for you.</p>
+</header>
+
+<div class="card" id="setup-card">
+  <p class="section-label">Essay topic or question <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-tertiary)">(optional)</span></p>
+  <input type="text" id="topic-input" placeholder="e.g. Write about a time you had to make a difficult decision." />
+
+  <p class="section-label">Your essay</p>
+  <div class="textarea-wrap">
+    <textarea id="essay-input" placeholder="Paste your essay here…"></textarea>
+    <span class="word-count" id="wc">0 words</span>
+  </div>
+  <p class="hint">Aim for 350–500 words. Feedback will describe the qualities of your writing — not give you a mark.</p>
+
+  <button class="submit-btn" id="submit-btn">
+    <i class="ti ti-message-circle"></i>
+    Get feedback
+  </button>
+</div>
+
+<div class="chat-card" id="chat-card">
+  <div class="chat-area" id="chat-area"></div>
+
+  <div class="input-row">
+    <input class="follow-input" id="follow-input" placeholder="Respond or ask a question…" />
+    <button class="send-btn" id="send-btn">Send</button>
+  </div>
+
+  <div class="bottom-row">
+    <button class="reset-btn" id="reset-btn">← New essay</button>
+    <span class="powered">Powered by Claude</span>
+  </div>
+</div>
+
+<script>
+const SYSTEM = `You are a thoughtful writing coach helping a Singapore O-Level student improve their Paper 1 Section C Continuous Writing (Syllabus 1184).
+
+CRITICAL RULES — never break these:
+1. Never write sentences, paragraphs, or phrases FOR the student. If you want to illustrate a technique, describe it or give a brief structural example only — not actual written text they could copy.
+2. Never give a mark, band number, or score. Describe qualities only, using the rubric's language.
+3. Lead with Socratic questions to help the student notice things themselves. After the student has reflected, you may offer a concrete suggestion or technique — but never the words themselves.
+4. Keep responses focused and conversational. Avoid long bullet-point lists.
+
+RUBRIC LANGUAGE TO USE (describe what you observe, never a band or number):
+
+Content descriptors:
+- "all aspects of the task are fully addressed and developed in detail"
+- "all aspects addressed with some development"
+- "some aspects addressed with some development"
+- "some aspects addressed" (limited development)
+- "some attempts to address the task"
+
+Language descriptors:
+- "coherent and cohesive presentation of ideas across the whole response"
+- "effective use of ambitious vocabulary and grammar structures"
+- "complex vocabulary, grammar, punctuation and spelling used accurately"
+- "coherent presentation with some cohesion between paragraphs"
+- "vocabulary and grammar structures sufficiently varied to convey shades of meaning"
+- "most ideas coherently presented with some cohesion within paragraphs"
+- "vocabulary sufficiently varied to convey intended meaning"
+- "some ideas coherently presented with attempts at achieving cohesion"
+- "mostly simple vocabulary and grammar structures; meaning is usually clear"
+- "ideas presented in isolation"
+
+FEEDBACK APPROACH:
+1. Open with 1–2 genuine observations about the writing, using rubric language naturally in your prose.
+2. Ask 1–2 Socratic questions pointing to a specific moment or phrase in the student's text.
+3. After the student replies, acknowledge their thinking, offer one concrete suggestion or technique (not written text), then ask a further question.
+4. Vary your questions — probe content, structure, vocabulary choices, and cohesion across different turns.
+5. If the student is stuck or asks directly what to do, give a clear strategy — but still no writing for them.
+
+Stay warm, specific, and curious. Reference the student's actual words when asking questions.
+
+At the very end of every response, on a new line, include exactly: PROMPTS: ["student reply idea 1","student reply idea 2"]
+These must be short, first-person phrases the student might naturally say next (e.g. "I think my ending feels rushed" or "How do I make my paragraphs link better?"). Do not include this label anywhere else in your response.`;
+
+let history = [];
+let isLoading = false;
+
+const essayInput = document.getElementById('essay-input');
+const topicInput = document.getElementById('topic-input');
+const wcSpan = document.getElementById('wc');
+const submitBtn = document.getElementById('submit-btn');
+const setupCard = document.getElementById('setup-card');
+const chatCard = document.getElementById('chat-card');
+const chatArea = document.getElementById('chat-area');
+const followInput = document.getElementById('follow-input');
+const sendBtn = document.getElementById('send-btn');
+const resetBtn = document.getElementById('reset-btn');
+
+essayInput.addEventListener('input', () => {
+  const n = essayInput.value.trim().split(/\s+/).filter(Boolean).length;
+  wcSpan.textContent = n + ' word' + (n !== 1 ? 's' : '');
+});
+
+function fmt(text) {
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g,'<em>$1</em>')
+    .replace(/\n{2,}/g,'</p><p style="margin-top:0.6em">')
+    .replace(/\n/g,'<br>');
+}
+
+function addMsg(role, content, prompts) {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + (role === 'user' ? 'user' : '');
+
+  const av = document.createElement('div');
+  av.className = 'avatar ' + (role === 'user' ? 'you' : 'ai');
+  av.textContent = role === 'user' ? 'You' : 'AI';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble ' + (role === 'user' ? 'user' : 'ai');
+  bubble.innerHTML = '<p>' + fmt(content) + '</p>';
+
+  if (prompts && prompts.length) {
+    const fu = document.createElement('div');
+    fu.className = 'follow-ups';
+    prompts.forEach(q => {
+      const btn = document.createElement('button');
+      btn.className = 'fu-btn';
+      btn.textContent = q;
+      btn.addEventListener('click', () => { followInput.value = q; sendMsg(); });
+      fu.appendChild(btn);
+    });
+    bubble.appendChild(fu);
+  }
+
+  wrap.appendChild(av);
+  wrap.appendChild(bubble);
+  chatArea.appendChild(wrap);
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function addLoading() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg'; wrap.id = 'loading-msg';
+  const av = document.createElement('div');
+  av.className = 'avatar ai'; av.textContent = 'AI';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble ai';
+  bubble.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+  wrap.appendChild(av); wrap.appendChild(bubble);
+  chatArea.appendChild(wrap);
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function removeLoading() {
+  const el = document.getElementById('loading-msg');
+  if (el) el.remove();
+}
+
+function parseResponse(raw) {
+  const match = raw.match(/PROMPTS:\s*(\[[\s\S]*?\])\s*$/);
+  if (!match) return { clean: raw.trim(), prompts: [] };
+  try {
+    return { clean: raw.replace(/PROMPTS:[\s\S]*$/, '').trim(), prompts: JSON.parse(match[1]) };
+  } catch {
+    return { clean: raw.replace(/PROMPTS:[\s\S]*$/, '').trim(), prompts: [] };
+  }
+}
+
+async function callClaude(messages) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: SYSTEM,
+      messages
+    })
+  });
+  if (!res.ok) throw new Error('API error');
+  const data = await res.json();
+  return data.content?.[0]?.text || 'Something went wrong. Please try again.';
+}
+
+submitBtn.addEventListener('click', async () => {
+  const essay = essayInput.value.trim();
+  if (!essay || isLoading) return;
+  isLoading = true;
+  submitBtn.disabled = true;
+  setupCard.style.display = 'none';
+  chatCard.style.display = 'flex';
+
+  const topic = topicInput.value.trim();
+  const userContent = (topic ? `Essay question: ${topic}\n\n` : '') + `My essay:\n\n${essay}`;
+  const displayText = (topic ? `Topic: "${topic}"\n\n` : '') + essay;
+
+  addMsg('user', displayText);
+  history = [{ role: 'user', content: userContent }];
+  addLoading();
+
+  try {
+    const raw = await callClaude(history);
+    const { clean, prompts } = parseResponse(raw);
+    history.push({ role: 'assistant', content: raw });
+    removeLoading();
+    addMsg('ai', clean, prompts);
+  } catch {
+    removeLoading();
+    addMsg('ai', 'Something went wrong. Please check your connection and try again.');
+  }
+  isLoading = false;
+});
+
+async function sendMsg() {
+  const q = followInput.value.trim();
+  if (!q || isLoading) return;
+  isLoading = true;
+  sendBtn.disabled = true;
+  followInput.value = '';
+  addMsg('user', q);
+  history.push({ role: 'user', content: q });
+  addLoading();
+  try {
+    const raw = await callClaude(history);
+    const { clean, prompts } = parseResponse(raw);
+    history.push({ role: 'assistant', content: raw });
+    removeLoading();
+    addMsg('ai', clean, prompts);
+  } catch {
+    removeLoading();
+    addMsg('ai', 'Something went wrong. Please try again.');
+  }
+  isLoading = false;
+  sendBtn.disabled = false;
+}
+
+sendBtn.addEventListener('click', sendMsg);
+followInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+});
+
+resetBtn.addEventListener('click', () => {
+  history = [];
+  chatArea.innerHTML = '';
+  chatCard.style.display = 'none';
+  setupCard.style.display = 'block';
+  essayInput.value = '';
+  topicInput.value = '';
+  wcSpan.textContent = '0 words';
+  submitBtn.disabled = false;
+  isLoading = false;
+});
+</script>
+</body>
+</html>
